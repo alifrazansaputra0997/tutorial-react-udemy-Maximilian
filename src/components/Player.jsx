@@ -1,23 +1,23 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 export default function Player() {
+  const playerName = useRef(); // mirip viewChild
+
   const [nama, setNama] = useState('');
-  const [submitted, setSubmited] = useState(false);
 
   function setName(event){
-    setSubmited(false)
     setNama(event.target.value)
   }
 
   function handleClick(){
-    setSubmited(true)
+    setNama(playerName.current.value)
   }
 
 
   return (
     <section id="player">
-      <h2>Welcome {submitted ? nama : 'unknown entity'} </h2>
+      <h2>Welcome {nama ?? 'unknown entity'} </h2>
       <p>
-        <input type="text" onChange={setName} value={nama}/>
+        <input ref={playerName} type="text" />
         <button onClick={handleClick}>Set Name</button>
       </p>
     </section>
