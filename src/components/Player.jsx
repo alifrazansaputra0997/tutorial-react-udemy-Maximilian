@@ -9,7 +9,8 @@ export default function Player() {
   }
 
   function handleClick(){
-    setNama(playerName.current.value)
+    setNama(playerName.current.value);
+    playerName.current.value = '';
   }
 
 
