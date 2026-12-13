@@ -1,15 +1,18 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+ 
 
 export default function TimerChallenge({ title, targetTime }) {
+  const timer = useRef();
+
   const [timerStarted, setTimerStarted] = useState(false);
   const [timerExpired, setTimerExpired] = useState(false);
 
-    function handleStop(){
-        
-    }
+  function handleStop() {
+    clearTimeout(timer.current);
+  }
 
   function handleStart() {
-    setTimeout(() => {
+    timer.current = setTimeout(() => {
       setTimerExpired(true);
     }, targetTime * 1000);
     setTimerStarted(true);
@@ -22,9 +25,13 @@ export default function TimerChallenge({ title, targetTime }) {
         {targetTime} second {targetTime > 1 ? "s" : ""}
       </p>
       <p>
-        <button onClick={handleStart}>{timerStarted ? 'Stop' : 'Start'} Challenge</button>
+        <button onClick={timerStarted ? handleStop : handleStart}>
+          {timerStarted ? "Stop" : "Start"} Challenge
+        </button>
       </p>
-      <p className={timerStarted ? 'active' : undefined}>{timerStarted ? 'Time is running' : 'Timer inactive'}</p>
+      <p className={timerStarted ? "active" : undefined}>
+        {timerStarted ? "Time is running" : "Timer inactive"}
+      </p>
     </section>
   );
 }
