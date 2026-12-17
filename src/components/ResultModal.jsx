@@ -1,4 +1,6 @@
-export default function ResultModal({ ref, result, targetTime}){
+import { forwardRef } from "react";
+
+const ResultModal = forwardRef(function ResultModal({ result, targetTime}, ref){
     return (
         <dialog ref={ref} className="result-modal" open>
             <h3>You {result}!</h3>
@@ -9,4 +11,6 @@ export default function ResultModal({ ref, result, targetTime}){
             </form>
         </dialog>
     )
-}
+});
+
+export default ResultModal;
