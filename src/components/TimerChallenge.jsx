@@ -10,12 +10,15 @@ export default function TimerChallenge({ title, targetTime }) {
 
   if(timeRemaining <= 0){
     clearInterval(timer.current);
-    setTimeRemaining(targetTime * 1000);
     dialogRef.current.open();
   }
 
   const [timerStarted, setTimerStarted] = useState(false);
   const [timerExpired, setTimerExpired] = useState(false);
+
+  function handleReset(){
+    setTimeRemaining(targetTime * 1000);
+  }
 
   function handleStop() {
     dialogRef.current.open();
@@ -30,7 +33,11 @@ export default function TimerChallenge({ title, targetTime }) {
   }
   return (
     <>
-      <ResultModal ref={dialogRef} targetTime={targetTime} result="lost" />
+      <ResultModal 
+      ref={dialogRef} 
+      targetTime={targetTime} 
+      remainingTime={timeRemaining}
+      onReset={handleReset} />
       <section className="challenge">
         <h2>{title}</h2>
         {timerExpired && <p>You Lost !</p>}
