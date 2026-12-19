@@ -12,3 +12,10 @@ Summary 41. Using Outputing Dynamic Values
 
 Sumary 43.
 @Input()nya react
+
+48. Summary
+ng-contentnya React 
+
+SUMMARY 49: @Output()nya React
+
+SUMMARY 51: Bawa data ke function child

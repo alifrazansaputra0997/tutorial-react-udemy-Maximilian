@@ -1,9 +1,7 @@
 import { CORE_CONCEPTS } from "./data";
-import Header from './components/Header/Header';
-import CoreConcept from './components/CoreConcept';
-
-
-
+import Header from "./components/Header/Header";
+import CoreConcept from "./components/CoreConcept/CoreConcept";
+import TabButton from './components/TabButton/TabButton';
 // function CoreConcept(props){
 //   return (
 //     <li>
@@ -14,11 +12,10 @@ import CoreConcept from './components/CoreConcept';
 //   )
 // }
 
-
-
-
-
 function App() {
+  function handleSelect(selectedButton) {
+    console.log('Handle Selected', selectedButton)
+  }
   return (
     <div>
       <Header />
@@ -28,6 +25,7 @@ function App() {
           <ul>
             {CORE_CONCEPTS.map((item) => (
               <CoreConcept
+                key={item.title}
                 title={item.title}
                 image={item.image}
                 description={item.description}
@@ -35,7 +33,15 @@ function App() {
             ))}
           </ul>
         </section>
-        <h2>Time to get started!</h2>
+        <section id="examples">
+          <h2>Examples</h2>
+          <menu>
+            <TabButton onSelect={() => handleSelect('component')}>Components</TabButton>
+            <TabButton onSelect={() => handleSelect('jsx')}>JSX</TabButton>
+            <TabButton onSelect={() => handleSelect('props')}>Props</TabButton>
+            <TabButton onSelect={() => handleSelect('states')}>State</TabButton>
+          </menu>
+        </section>
       </main>
     </div>
   );
