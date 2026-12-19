@@ -2,19 +2,13 @@ import { CORE_CONCEPTS } from "./data";
 import Header from "./components/Header/Header";
 import CoreConcept from "./components/CoreConcept/CoreConcept";
 import TabButton from './components/TabButton/TabButton';
-// function CoreConcept(props){
-//   return (
-//     <li>
-//       <img src={props.image} alt={props.title} />
-//       <h3>{props.title}</h3>
-//       <p>{props.description}</p>
-//     </li>
-//   )
-// }
+import { useState } from "react";
 
 function App() {
+  const [selectedTopic, setSelectedTopic] = useState('Please click a button');
+
   function handleSelect(selectedButton) {
-    console.log('Handle Selected', selectedButton)
+    setSelectedTopic(selectedButton);
   }
   return (
     <div>
@@ -41,6 +35,7 @@ function App() {
             <TabButton onSelect={() => handleSelect('props')}>Props</TabButton>
             <TabButton onSelect={() => handleSelect('states')}>State</TabButton>
           </menu>
+          {selectedTopic}
         </section>
       </main>
     </div>

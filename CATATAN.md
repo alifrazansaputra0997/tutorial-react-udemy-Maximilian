@@ -19,3 +19,5 @@ ng-contentnya React
 SUMMARY 49: @Output()nya React
 
 SUMMARY 51: Bawa data ke function child
+
+SUMMARY 53: First Hook, useState
